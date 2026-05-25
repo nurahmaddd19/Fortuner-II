@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Fortuner 2KD-FTV — Auto Dashboard v2.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
+    <link rel="stylesheet" href="style-base.css">
+    <link rel="stylesheet" href="style-slide1.css">
+    <link rel="stylesheet" href="style-slide2.css">
+    <link rel="stylesheet" href="style-ac.css">
+</head>
+<body>
+
+<!-- Portrait Guard -->
+<div id="portrait-guard">
+    <div class="rot-icon">⟳</div>
+    <p>PUTAR HP KE MODE MENDATAR<br>(LANDSCAPE)</p>
+</div>
+
+<div id="app-container">
+<div id="slider">
+
+<!-- ============================================================
+     SLIDE 1 — OBD2 DASHBOARD
+============================================================ -->
+<div id="slide1" class="slide-container">
+
+    <!-- Start Overlay -->
+    <div id="start-overlay">
+        <div class="overlay-logo">Toyota Advanced Dashboard</div>
+        <div class="overlay-brand">
+            <div class="ty-logo">T</div>
+            <div>
+                <div class="overlay-title">FORTUNER<br>LIVE DASHBOARD</div>
+                <div class="overlay-eng">2KD-FTV VNT · A750F 5SPD · 4×2</div>
+            </div>
+        </div>
+        <div class="overlay-sub">BLE LIVE · OBD2 · HVAC · EPB · TPMS · BLIND SPOT</div>
+        <button class="btn-start" onclick="connectBLE()">▶ CONNECT TO VEHICLE</button>
+        <div id="ble-status">Pastikan Bluetooth aktif &bull; Cari "Fortuner_AutoSys_v1"</div>
+    </div>
+
+    <!-- App Wrapper -->
+    <div id="app-wrapper" style="display:none;">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-content" id="header-content">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="hdr-logo">T FORTUNER</div>
+                    <div class="hdr-model">2KD-FTV · A750F · 4×2</div>
+                </div>
+                <div class="badge">
+                    <div class="dot red" id="d-ecu"></div>
+                    <span id="hdr-conn-txt" style="color:var(--tred)">CONNECTED — WAITING DATA...</span>
+                </div>
+            </div>
+            <div class="top-content" id="footer-content">
+                <div class="ft-item"><span class="ft-lbl">Speed</span><span class="ft-val" id="bt-spd" style="color:var(--tred)">--</span></div>
+                <div class="ft-item"><span class="ft-lbl">RPM</span><span class="ft-val" id="bt-rpm" style="color:var(--amber)">--</span></div>
+                <div class="ft-item"><span class="ft-lbl">VNT</span><span class="ft-val" id="bt-bst" style="color:var(--tred)">--</span></div>
+                <div class="ft-item"><span class="ft-lbl">Coolant</span><span class="ft-val" id="bt-cool" style="color:var(--green)">--</span></div>
+                <div class="ft-item"><span class="ft-lbl">Oil</span><span class="ft-val" id="bt-atf" style="color:var(--orange)">--</span></div>
+                <div class="ft-item"><span class="ft-lbl">Battery</span><span class="ft-val" id="bt-batt" style="color:var(--green)">--</span></div>
+            </div>
+        </div>
+
+        <!-- Main 3-Column Grid -->
+        <div class="main">
+
+            <!-- ── LEFT ── -->
+            <div class="col-l">
+
+                <div class="card">
+                    <div class="ct">Load &amp; Pedal</div>
+                    <div class="br">
+                        <div class="bn">ENG LOAD</div>
+                        <div class="bt"><div class="bf" id="b-load" style="background:linear-gradient(90deg,var(--tred),var(--tred2));width:0%"></div></div>
+                        <div class="bv" id="v-load" style="color:var(--tred)">--%</div>
+                    </div>
+                    <div class="br">
+                        <div class="bn">THROTTLE</div>
+                        <div class="bt"><div class="bf" id="b-thr" style="background:linear-gradient(90deg,var(--amber),#ffd080);width:0%"></div></div>
+                        <div class="bv" id="v-thr" style="color:var(--amber)">--%</div>
+                    </div>
+                    <div class="br">
+                        <div class="bn">ACCEL PED</div>
+                        <div class="bt"><div class="bf" id="b-acc" style="background:linear-gradient(90deg,var(--green),#a0ffd0);width:0%"></div></div>
+                        <div class="bv" id="v-acc" style="color:var(--green)">--%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="ct">Air &amp; Mass Flow</div>
+                    <div class="mg">
+                        <div class="mi"><div class="ml">MAF MASS</div><div class="mv" id="v-maf" style="color:var(--amber)">--<span class="mu">g/s</span></div></div>
+                        <div class="mi"><div class="ml">FUEL RATE</div><div class="mv" id="v-frt" style="color:var(--tred)">--<span class="mu">L/h</span></div></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="ct">Torque <span style="color:var(--text2);font-size:8px;">(2KD-FTV MAX 300 Nm)</span></div>
+                    <div class="mg" style="margin-bottom:4px;">
+                        <div class="mi" style="padding:2px;"><div class="ml">ACTUAL</div><div class="mv" id="v-trqn" style="color:var(--green);font-size:14px;">--</div></div>
+                        <div class="mi" style="padding:2px;"><div class="ml">REF</div><div class="mv" id="v-trqr" style="color:var(--text2);font-size:14px;">--</div></div>
+                    </div>
+                    <div class="br">
+                        <div class="bn">TORQUE %</div>
+                        <div class="bt"><div class="bf" id="b-trq" style="background:linear-gradient(90deg,var(--green),var(--tred));width:0%"></div></div>
+                        <div class="bv" id="v-trqp" style="color:var(--green)">--%</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="ct">Fuel &amp; Smoke Opacity<span style="color:var(--orange);font-size:7px;margin-left:4px;">(~ESTIMASI)</span></div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding-bottom:2px;">
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                                <span style="font-size:9px;font-weight:700;color:var(--text2);letter-spacing:1px;">FUEL</span>
+                                <span id="v-fuel" style="font-size:15px;font-weight:700;color:var(--tred);line-height:1;font-family:'Share Tech Mono',monospace;">--%</span>
+                            </div>
+                            <div style="display:flex;gap:3px;height:6px;" id="fuel-segs"></div>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:4px;">
+                            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                                <span style="font-size:9px;font-weight:700;color:var(--text2);letter-spacing:1px;" title="2KD-FTV tidak punya DPF">SMOKE~</span>
+                                <span id="v-dpf" style="font-size:15px;font-weight:700;color:var(--orange);line-height:1;font-family:'Share Tech Mono',monospace;">--%</span>
+                            </div>
+                            <div class="bt" style="height:6px;margin:0;">
+                                <div class="bf" id="b-dpf" style="background:linear-gradient(90deg,var(--green),var(--amber),var(--red));width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /col-l -->
+
+            <!-- ── CENTER ── -->
+            <div class="col-c">
+
+                <div class="sw-wrapper">
+                    <div class="sw">
+                        <svg viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%"   stop-color="#EB0A1E"/>
+                                    <stop offset="50%"  stop-color="#FF8C00"/>
+                                    <stop offset="100%" stop-color="#e03040"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Speed track -->
+                            <circle cx="100" cy="100" r="85" fill="none" stroke="#1a0806" stroke-width="10"
+                                stroke-dasharray="400.5 534" stroke-linecap="round" transform="rotate(135 100 100)"/>
+                            <!-- Speed fill -->
+                            <circle id="arc-spd" cx="100" cy="100" r="85" fill="none" stroke="url(#sg)"
+                                stroke-width="10" stroke-dasharray="400.5 534" stroke-dashoffset="400.5"
+                                stroke-linecap="round" transform="rotate(135 100 100)"
+                                style="transition:stroke-dashoffset .3s ease-out;"/>
+                            <!-- RPM track -->
+                            <circle cx="100" cy="100" r="68" fill="none" stroke="#1a0806" stroke-width="6"
+                                stroke-dasharray="320.4 427.2" stroke-linecap="round" transform="rotate(135 100 100)"/>
+                            <!-- RPM fill — max 4500 rpm (2KD-FTV) -->
+                            <circle id="arc-rpm" cx="100" cy="100" r="68" fill="none" stroke="#EB0A1E"
+                                stroke-width="6" stroke-dasharray="320.4 427.2" stroke-dashoffset="320.4"
+                                stroke-linecap="round" transform="rotate(135 100 100)"
+                                style="transition:stroke-dashoffset .3s ease-out;" opacity=".9"/>
+                        </svg>
+                        <div class="st">
+                            <div class="sn" id="v-spd">--</div>
+                            <div class="su">KM/H</div>
+                            <div class="rn" id="v-rpm">--</div>
+                            <div class="ru">RPM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cb3">
+                    <div class="gb"><div class="gl">GEAR</div><div class="gv" id="v-gear">-</div></div>
+                    <div class="divider"></div>
+                    <div class="bb2">
+                        <div class="bttl"><div class="blbl">BATTERY</div><div class="bval g" id="v-batt">-- V</div></div>
+                        <div class="bbar"><div class="bfill g" id="b-batt" style="width:0%"></div></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="bb2">
+                        <div class="bttl"><div class="blbl">VNT BOOST</div><div class="bval r" id="v-bst">--</div></div>
+                        <div class="bbar"><div class="bfill r" id="b-bst" style="width:0%"></div></div>
+                    </div>
+                </div>
+
+            </div><!-- /col-c -->
+
+            <!-- ── RIGHT ── -->
+            <div class="col-r">
+
+                <div class="card">
+                    <div class="ct">Dash Indicators</div>
+                    <div class="wg">
+                        <div class="wl" id="wl-cel"><div class="wi">⚙</div>CEL</div>
+                        <div class="wl" id="wl-tmp"><div class="wi">🌡</div>TEMP</div>
+                        <div class="wl" id="wl-atf"><div class="wi">🛢</div>OIL</div>
+                        <div class="wl" id="wl-fuel"><div class="wi">⛽</div>FUEL</div>
+                        <div class="wl" id="wl-batt"><div class="wi">🔋</div>BATT</div>
+                        <div class="wl" id="wl-glow"><div class="wi">◉</div>GLOW</div>
+                        <div class="wl" id="wl-dpfw"><div class="wi">💨</div>SMOKE</div>
+                        <div class="wl" id="wl-egt"><div class="wi">🔴</div>EGT</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="ct">Raw Data Monitor</div>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">
+                        <div class="ti"><div class="tl">COOLANT</div><div class="tv" id="v-cool2" style="color:var(--tred)">--</div><div class="bt" style="margin-top:2px"><div class="bf" id="b-cool2" style="background:var(--tred);width:0%"></div></div></div>
+                        <div class="ti"><div class="tl">OIL TEMP</div><div class="tv" id="v-atf2" style="color:var(--orange)">--</div><div class="bt" style="margin-top:2px"><div class="bf" id="b-atf2" style="background:var(--orange);width:0%"></div></div></div>
+                        <div class="ti"><div class="tl">IAT</div><div class="tv" id="v-iat2" style="color:var(--green)">--</div><div class="bt" style="margin-top:2px"><div class="bf" id="b-iat2" style="background:var(--green);width:0%"></div></div></div>
+                        <div class="ti"><div class="tl">EGT</div><div class="tv" id="v-egt2" style="color:var(--orange)">--</div><div class="bt" style="margin-top:2px"><div class="bf" id="b-egt2" style="background:var(--orange);width:0%"></div></div></div>
+                        <div class="ti"><div class="tl">MAF</div><div class="tv" id="v-maf2" style="color:var(--green)">--</div><div class="bt" style="margin-top:2px"><div class="bf" id="b-maf2" style="background:var(--green);width:0%"></div></div></div>
+                        <div class="ti"><div class="tl">VNT</div><div class="tv" id="v-bst2" style="color:var(--tred)">--</div><div class="bt" style="margin-top:2px"><div class="bf" id="b-bst2" style="background:var(--tred);width:0%"></div></div></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="ct">Engine Uptime &amp; Trip</div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                        <div style="font-size:26px;font-weight:700;font-family:'Share Tech Mono',monospace;line-height:1;" id="v-rtm2">00:00:00</div>
+                        <div style="font-size:11px;font-family:'Share Tech Mono',monospace;margin-bottom:2px;" id="v-trip">-- km</div>
+                    </div>
+                </div>
+
+            </div><!-- /col-r -->
+
+        </div><!-- /main -->
+    </div><!-- /app-wrapper -->
+</div><!-- /slide1 -->
+
+<!-- ============================================================
+     SLIDE 2 — AUTO SYSTEM
+============================================================ -->
+<div id="slide2" class="slide-container">
+    <div id="slide2-content">
+
+        <div class="hdr-grid">
+            <div style="display:flex;gap:15px;align-items:center;">
+                <div>
+                    <h1>⬡ FORTUNER AUTO SYSTEM</h1>
+                    <div class="sbar">
+                        <div class="pill po" id="p-sys">● CONNECTING...</div>
+                        <div class="pill po" id="p-epb">EPB: OFFLINE</div>
+                        <div class="pill po" id="p-hl">HL: OFFLINE</div>
+                        <div class="pill po">A750F 5-SPD 4×2</div>
+                    </div>
+                </div>
+                <div style="width:1px;height:35px;background:var(--bd);"></div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <div style="font-size:.55rem;color:var(--mt);line-height:1.5;">
+                        <b style="color:var(--yw);">HL AUTO-LEVEL</b><br>
+                        P: <b id="pitval" style="color:var(--mt)">--°</b> |
+                        R: <b id="rolval" style="color:var(--mt)">--°</b>
+                    </div>
+                    <div class="pv-mini">
+                        <div class="ph-mini" id="horizon"></div>
+                        <div class="pcc-mini"></div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:right;font-size:.6rem;color:var(--mt);line-height:1.6;">
+                <div>Road: <span id="roadbadge" style="padding:1px 6px;border-radius:10px;border:1px solid;font-weight:bold;color:var(--mt);background:#100400;border-color:var(--bd)">WAITING</span></div>
+                <div>Anti-Glare: <b id="relay" style="color:var(--mt)">--</b> | LDR: <b id="ldr">--</b></div>
+            </div>
+        </div>
+
+        <div class="s2-main-grid">
+
+            <!-- LEFT -->
+            <div class="s2-side-col">
+                <div class="c2-card c2-compact">
+                    <div class="c2-ct" style="margin-bottom:12px;"><div class="c2-dot" id="dot-temp"></div>SUHU MOTOR</div>
+                    <div style="display:flex;justify-content:space-around;align-items:center;">
+                        <div style="text-align:center;"><div style="font-size:.5rem;color:var(--mt)">HEADLAMP</div><div style="font-size:1.4rem;font-weight:bold;color:var(--mt);" id="hltv">--</div></div>
+                        <div style="width:1px;height:25px;background:var(--bd)"></div>
+                        <div style="text-align:center;"><div style="font-size:.5rem;color:var(--mt)">EPB</div><div style="font-size:1.4rem;font-weight:bold;color:var(--mt);" id="eptv">--</div></div>
+                    </div>
+                </div>
+                <div class="c2-card c2-compact">
+                    <div class="c2-ct" style="margin-bottom:12px;"><div class="c2-dot" id="dot-cur"></div>ARUS MOTOR</div>
+                    <div style="display:flex;align-items:baseline;justify-content:center;gap:6px;">
+                        <span id="curv" style="font-size:2rem;font-weight:bold;color:var(--mt)">--</span>
+                        <span style="font-size:.7rem;color:var(--mt)">A</span>
+                    </div>
+                    <div style="text-align:center;font-size:.55rem;color:var(--mt);margin-top:4px;">MAX 4.5A &bull; <span id="crcv">WAIT</span></div>
+                </div>
+            </div>
+
+            <!-- CENTER -->
+            <div class="bsc">
+                <div class="c2-ct"><div class="c2-dot" id="dot-bsm"></div>BLIND SPOT &amp; TPMS MONITOR</div>
+                <div class="bs-layout">
+                    <div class="bs-col">
+                        <div class="sz sz-offline" id="sz-kid"><div class="sz-lbl">Kiri Depan</div><div class="sz-val" id="v-kid">—</div><div class="sz-unit">cm</div><div class="sz-bar"><div class="sz-fill" id="b-kid" style="width:0%"></div></div></div>
+                        <div class="sz sz-offline" id="sz-kib"><div class="sz-lbl">Kiri Belakang</div><div class="sz-val" id="v-kib">—</div><div class="sz-unit">cm</div><div class="sz-bar"><div class="sz-fill" id="b-kib" style="width:0%"></div></div></div>
+                    </div>
+                    <div class="bs-car">
+                        <div class="tpms-badge tp-fl" id="tp-fl"><span id="tpp-fl">--</span><br><span class="tpms-t" id="tpt-fl">--°C</span></div>
+                        <div class="tpms-badge tp-rl" id="tp-rl"><span id="tpp-rl">--</span><br><span class="tpms-t" id="tpt-rl">--°C</span></div>
+                        <div class="car-body">
+                            <div class="car-roof"></div>
+                            <div class="car-wheel wfl"></div><div class="car-wheel wfr"></div>
+                            <div class="car-wheel wrl"></div><div class="car-wheel wrr"></div>
+                            <div class="car-arrow" id="car-arrow">&#8679;</div>
+                            <div class="rwd-badge">4×2 RWD</div>
+                        </div>
+                        <div class="tpms-badge tp-fr" id="tp-fr"><span id="tpp-fr">--</span><br><span class="tpms-t" id="tpt-fr">--°C</span></div>
+                        <div class="tpms-badge tp-rr" id="tp-rr"><span id="tpp-rr">--</span><br><span class="tpms-t" id="tpt-rr">--°C</span></div>
+                        <div class="car-label">FORTUNER 2KD</div>
+                    </div>
+                    <div class="bs-col">
+                        <div class="sz sz-offline" id="sz-kd"><div class="sz-lbl">Kanan Depan</div><div class="sz-val" id="v-kd">—</div><div class="sz-unit">cm</div><div class="sz-bar"><div class="sz-fill" id="b-kd" style="width:0%"></div></div></div>
+                        <div class="sz sz-offline" id="sz-kb"><div class="sz-lbl">Kanan Belakang</div><div class="sz-val" id="v-kb">—</div><div class="sz-unit">cm</div><div class="sz-bar"><div class="sz-fill" id="b-kb" style="width:0%"></div></div></div>
+                    </div>
+                </div>
+                <div class="bs-footer">
+                    <span>Jarak min: <b id="usmin" style="color:var(--mt)">— cm</b></span>
+                    <span>Buzzer: <b id="buzt" style="color:var(--mt)">—</b></span>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="s2-side-col">
+                <div class="c2-card c2-compact">
+                    <div class="c2-ct" style="margin-bottom:12px;"><div class="c2-dot" id="dot-epb"></div>STATUS EPB</div>
+                    <div class="ebox eoff" id="epbox" style="padding:10px 4px;">
+                        <div class="et" id="ept" style="font-size:.9rem;letter-spacing:1px;">CONNECTING...</div>
+                    </div>
+                    <div class="strow" style="margin-top:8px;">
+                        <div class="sd" id="s0">B</div><div class="sd" id="s1">T</div>
+                        <div class="sd" id="s2">NRM</div><div class="sd" id="s3">P</div>
+                        <div class="sd" id="s4">D</div><div class="sd" id="s5">F</div>
+                    </div>
+                </div>
+                <div class="c2-card c2-compact">
+                    <div class="c2-ct" style="margin-bottom:12px;"><div class="c2-dot" style="background:var(--rd)"></div>KONTROL AKSI</div>
+                    <div style="display:grid;grid-template-columns:1fr;gap:6px;">
+                        <button class="btn be" onclick="doEmergency()" style="padding:6px;">EMERGENCY</button>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                            <button class="btn c2-br" onclick="doReset()" style="padding:6px;">RESET</button>
+                            <button class="btn bc"    onclick="doCal()"   style="padding:6px;">CAL</button>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px;font-size:.55rem;color:var(--mt);display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;">
+                        <div style="background:#100500;border-radius:3px;padding:3px;">Lim-U: <b id="limu">--</b></div>
+                        <div style="background:#100500;border-radius:3px;padding:3px;">Lim-D: <b id="limd">--</b></div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /s2-main-grid -->
+        <div style="flex:1;"></div>
+    </div>
+</div><!-- /slide2 -->
+
+</div><!-- /slider -->
+</div><!-- /app-container -->
+
+<!-- ============================================================
+     AC FOOTER — Toyota Fortuner Single Zone
+     LCD hijau OEM — OFF / A/C / RECIRC / REAR / AUTO
+     FAN ▲▼ / LCD DISPLAY / TEMP ▲▼ / 5 MODE UDARA
+============================================================ -->
+<div id="ac-swipe-zone" title="Swipe up untuk AC"></div>
+<div id="ac-footer">
+
+    <div class="acf-handle" id="acf-handle">
+        <div class="acf-handle-bar"></div>
+        <div class="acf-handle-label">❄ TOYOTA CLIMATE CONTROL — SINGLE ZONE — SWIPE UP</div>
+        <div class="acf-handle-bar"></div>
+    </div>
+
+    <div class="acf-inner">
+
+        <!-- FAN ▲▼ -->
+        <div class="acf-sect">
+            <div class="acf-label">FAN</div>
+            <div class="ac-fan-col">
+                <button class="ac-btn-fan" onclick="acFanUp()" title="Fan Naik">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+                <!-- Mini fan indicator -->
+                <div style="display:flex;gap:1px;height:9px;align-items:flex-end;">
+                    <div id="acf-fmini-0" style="width:3px;height:3px;border-radius:1px;background:#1c1c1c;transition:background .2s;"></div>
+                    <div id="acf-fmini-1" style="width:3px;height:4px;border-radius:1px;background:#1c1c1c;transition:background .2s;"></div>
+                    <div id="acf-fmini-2" style="width:3px;height:5px;border-radius:1px;background:#1c1c1c;transition:background .2s;"></div>
+                    <div id="acf-fmini-3" style="width:3px;height:7px;border-radius:1px;background:#1c1c1c;transition:background .2s;"></div>
+                    <div id="acf-fmini-4" style="width:3px;height:9px;border-radius:1px;background:#1c1c1c;transition:background .2s;"></div>
+                </div>
+                <button class="ac-btn-fan" onclick="acFanDown()" title="Fan Turun">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="acf-sep"></div>
+
+        <!-- A/C -->
+        <div class="acf-sect">
+            <div class="acf-label">A/C</div>
+            <button id="btn-ac" class="ac-btn" onclick="acToggleAC()" title="A/C Compressor">
+                <div class="ac-led"></div>
+                <svg class="ac-icon" viewBox="0 0 24 24">
+                    <line x1="12" y1="2" x2="12" y2="22"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                    <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+                    <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- RECIRC -->
+        <div class="acf-sect">
+            <div class="acf-label">RECIRC</div>
+            <button id="btn-recirc" class="ac-btn" onclick="acToggleRecirc()" title="Recirculate">
+                <div class="ac-led"></div>
+                <svg class="ac-icon" viewBox="0 0 24 24">
+                    <path d="M17 1l4 4-4 4"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <path d="M7 23l-4-4 4-4"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- REAR DEFROST -->
+        <div class="acf-sect">
+            <div class="acf-label">REAR</div>
+            <button id="btn-rear-def" class="ac-btn" onclick="acToggleRearDef()" title="Rear Defrost">
+                <div class="ac-led"></div>
+                <svg class="ac-icon" viewBox="0 0 24 24">
+                    <rect x="2" y="6" width="20" height="12" rx="1.5"/>
+                    <line x1="6"  y1="17" x2="6"  y2="7"/>
+                    <line x1="12" y1="17" x2="12" y2="7"/>
+                    <line x1="18" y1="17" x2="18" y2="7"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="acf-sep"></div>
+
+        <!-- LCD DISPLAY (center) -->
+        <div class="acf-sect">
+            <div class="acf-label">DISPLAY</div>
+            <div class="acf-lcd">
+                <!-- Status row -->
+                <div class="acf-lcd-status">
+                    <span id="lcd-recirc" class="acf-lcd-icon" title="Recirc">↻</span>
+                    <div class="acf-lcd-fanbar">
+                        <div id="lcd-fb-0" class="acf-lcd-fb" style="height:4px;"></div>
+                        <div id="lcd-fb-1" class="acf-lcd-fb" style="height:6px;"></div>
+                        <div id="lcd-fb-2" class="acf-lcd-fb" style="height:8px;"></div>
+                        <div id="lcd-fb-3" class="acf-lcd-fb" style="height:10px;"></div>
+                        <div id="lcd-fb-4" class="acf-lcd-fb" style="height:12px;"></div>
+                        <div id="lcd-fb-5" class="acf-lcd-fb" style="height:10px;"></div>
+                        <div id="lcd-fb-6" class="acf-lcd-fb" style="height:8px;"></div>
+                    </div>
+                    <span id="lcd-mode" class="acf-lcd-icon">⬡</span>
+                    <span id="lcd-auto" class="acf-lcd-auto">AUTO</span>
+                </div>
+                <!-- Suhu besar -->
+                <div id="ac-lcd-temp">
+                    <span class="acf-lcd-temp ac-off">--.-<span class="acf-lcd-unit">°</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="acf-sep"></div>
+
+        <!-- OFF -->
+        <div class="acf-sect">
+            <div class="acf-label">OFF</div>
+            <button id="btn-ac-off" class="ac-btn btn-off-on" onclick="acPressOff()" title="Off">
+                <div class="ac-led"></div>
+                <svg class="ac-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <line x1="9" y1="9" x2="15" y2="15"/>
+                    <line x1="15" y1="9" x2="9" y2="15"/>
+                </svg>
+                <div class="ac-lbl">OFF</div>
+            </button>
+        </div>
+
+        <!-- AUTO -->
+        <div class="acf-sect">
+            <div class="acf-label">AUTO</div>
+            <button id="btn-ac-auto" class="ac-btn" onclick="acPressAuto()" title="Auto Mode">
+                <div class="ac-led"></div>
+                <svg class="ac-icon" viewBox="0 0 24 24">
+                    <path d="M12 2a10 10 0 1 0 10 10"/>
+                    <polyline points="22 2 22 8 16 8"/>
+                    <path d="M12 7v5l3 3"/>
+                </svg>
+                <div class="ac-lbl">AUTO</div>
+            </button>
+        </div>
+
+        <div class="acf-sep"></div>
+
+        <!-- TEMP ▲▼ -->
+        <div class="acf-sect">
+            <div class="acf-label">TEMP</div>
+            <div class="ac-temp-col">
+                <button class="ac-btn-temp" onclick="acTempUp()" title="Temp Naik">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+                <button class="ac-btn-temp" onclick="acTempDown()" title="Temp Turun">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="acf-sep"></div>
+
+        <!-- MODE ARAH UDARA (5 posisi OEM) -->
+        <div class="acf-sect sect-mode">
+            <div class="acf-label">ARAH UDARA</div>
+            <div class="ac-mode-row">
+
+                <!-- 0: FACE -->
+                <button id="acmd-0" class="ac-btn" onclick="acSetMode(0)" title="Wajah">
+                    <div class="ac-led"></div>
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <circle cx="14" cy="6" r="3" fill="none"/>
+                        <path d="M11 10c0 0 0 4 3 4s3-4 3-4"/>
+                        <line x1="2" y1="6" x2="9" y2="6"/>
+                        <polyline points="7 4 9 6 7 8"/>
+                    </svg>
+                </button>
+
+                <!-- 1: FACE + FEET -->
+                <button id="acmd-1" class="ac-btn" onclick="acSetMode(1)" title="Wajah + Kaki">
+                    <div class="ac-led"></div>
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <circle cx="14" cy="5" r="2.5" fill="none"/>
+                        <path d="M11 9c0 0 0 3 3 3s3-3 3-3"/>
+                        <line x1="2" y1="5" x2="9" y2="5"/>
+                        <polyline points="7 3 9 5 7 7"/>
+                        <line x1="10" y1="14" x2="10" y2="20"/>
+                        <line x1="14" y1="14" x2="14" y2="20"/>
+                        <line x1="8"  y1="20" x2="12" y2="20"/>
+                        <line x1="14" y1="20" x2="16" y2="20"/>
+                    </svg>
+                </button>
+
+                <!-- 2: FEET -->
+                <button id="acmd-2" class="ac-btn" onclick="acSetMode(2)" title="Kaki">
+                    <div class="ac-led"></div>
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <line x1="10" y1="5" x2="10" y2="14"/>
+                        <line x1="14" y1="5" x2="14" y2="14"/>
+                        <line x1="8"  y1="14" x2="12" y2="14"/>
+                        <line x1="14" y1="14" x2="16" y2="14"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                        <polyline points="9 19 12 22 15 19"/>
+                    </svg>
+                </button>
+
+                <!-- 3: FEET + DEFROST BAWAH -->
+                <button id="acmd-3" class="ac-btn" onclick="acSetMode(3)" title="Kaki + Defrost">
+                    <div class="ac-led"></div>
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <line x1="10" y1="4" x2="10" y2="11"/>
+                        <line x1="14" y1="4" x2="14" y2="11"/>
+                        <line x1="8"  y1="11" x2="12" y2="11"/>
+                        <line x1="14" y1="11" x2="16" y2="11"/>
+                        <path d="M7 15 q2.5-2 5 0 q2.5 2 5 0"/>
+                        <path d="M7 18 q2.5-2 5 0 q2.5 2 5 0"/>
+                    </svg>
+                </button>
+
+                <!-- 4: DEFROST WINDSHIELD -->
+                <button id="acmd-4" class="ac-btn" onclick="acSetMode(4)" title="Defrost Kaca Depan">
+                    <div class="ac-led"></div>
+                    <svg class="ac-icon" viewBox="0 0 24 24">
+                        <path d="M3 19 L7 5 L17 5 L21 19 Z" fill="none"/>
+                        <path d="M7 10 q2.5-2 5 0 q2.5 2 5 0"/>
+                        <path d="M7 14 q2.5-2 5 0 q2.5 2 5 0"/>
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+
+    </div><!-- /acf-inner -->
+</div><!-- /ac-footer -->
+
+<div id="toast"></div>
+
+<!-- ============================================================
+     SCRIPTS — urutan loading PENTING:
+     1. app.js  → BLE, slide, toast  (harus pertama)
+     2. ac.js   → AC state & render  (butuh isBleConnected dari app.js)
+     3. obd.js  → OBD2 renderer
+     4. sys.js  → SYS renderer (panggil acSyncFromBLE dari ac.js)
+============================================================ -->
+<script src="app.js"></script>
+<script src="ac.js"></script>
+<script src="obd.js"></script>
+<script src="sys.js"></script>
+
+<!-- Update mini fan indicator dari state acLocal -->
+<script>
+    // Patch kecil: update mini fan bar di tombol FAN
+    // (karena ac.js hanya update LCD fan bar)
+    const _origRender = acRenderUI;
+    acRenderUI = function() {
+        _origRender();
+        for (let i = 0; i < 5; i++) {
+            const el = document.getElementById('acf-fmini-' + i);
+            if (el) el.style.background =
+                (!acLocal.off_state && acLocal.fan_speed > i)
+                    ? '#ADFF2F' : '#1c1c1c';
+        }
+    };
+    acRenderUI();
+</script>
+
+</body>
+</html>

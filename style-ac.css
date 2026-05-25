@@ -1,0 +1,181 @@
+/* ================================================================
+   STYLE-AC.CSS  v2.0
+   Toyota Fortuner 2KD — AC Single Zone
+   Tema: LCD Hijau (#ADFF2F) di atas background hitam pekat
+   Persis seperti panel OEM Fortuner AN50 di foto
+   ================================================================ */
+
+#ac-swipe-zone { position: fixed; bottom: 0; left: 0; right: 0; height: 28px; z-index: 7900; cursor: pointer; }
+
+#ac-footer {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 8000;
+    background: #080808;
+    border-top: 3px solid #222;
+    box-shadow: 0 -6px 28px rgba(0,0,0,.98), 0 -1px 0 rgba(173,255,47,.12);
+    transform: translateY(100%);
+    transition: transform .38s cubic-bezier(.25,1,.5,1);
+    will-change: transform; user-select: none; -webkit-user-select: none;
+    font-family: 'Share Tech Mono',monospace;
+}
+#ac-footer.visible { transform: translateY(0); }
+
+/* OFF state → dim kontrol kecuali power & fan */
+#ac-footer.sys-off .sect-mode,
+#ac-footer.sys-off .sect-extra { opacity: .2; pointer-events: none; filter: grayscale(1); transition: all .3s; }
+
+/* Handle */
+.acf-handle { display: flex; justify-content: center; align-items: center; padding: 6px 0 4px; cursor: pointer; touch-action: none; gap: 8px; }
+.acf-handle-bar { width: 36px; height: 3px; border-radius: 2px; background: #222; transition: background .2s,width .2s; }
+#ac-footer.visible .acf-handle-bar { background: #333; width: 44px; }
+.acf-handle-label { font-size: 8px; letter-spacing: 3px; color: #333; text-transform: uppercase; }
+#ac-footer.visible .acf-handle-label { color: #4a6a2a; }
+
+/* Inner */
+.acf-inner { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.acf-inner::-webkit-scrollbar { display: none; }
+.acf-sep { width: 1px; height: 60px; flex-shrink: 0; background: linear-gradient(180deg,transparent,#252525,transparent); }
+.acf-sect { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; gap: 3px; }
+.acf-label { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: rgba(173,255,47,.45); margin-bottom: 2px; white-space: nowrap; text-align: center; }
+
+/* ================================================================
+   LCD DISPLAY — LCD hijau OEM Fortuner
+   ================================================================ */
+.acf-lcd {
+    background: #060e02;
+    border: 2px solid #162808;
+    border-radius: 6px;
+    padding: 6px 14px 8px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-width: 130px;
+    box-shadow: inset 0 0 16px rgba(0,0,0,.9),
+                0 0 10px rgba(173,255,47,.08);
+    position: relative;
+}
+/* Scanline efek di LCD */
+.acf-lcd::after {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.15) 3px,rgba(0,0,0,.15) 4px);
+    pointer-events: none; border-radius: 4px;
+}
+
+/* Angka suhu besar */
+.acf-lcd-temp {
+    font-family: 'Share Tech Mono',monospace;
+    font-size: 40px; font-weight: 700;
+    color: #ADFF2F;
+    text-shadow: 0 0 12px rgba(173,255,47,.7),
+                 0 0 24px rgba(173,255,47,.3);
+    line-height: 1; letter-spacing: 3px;
+    position: relative; z-index: 1;
+}
+.acf-lcd-temp.ac-off { color: #1a3008; text-shadow: none; }
+.acf-lcd-unit { font-size: 14px; color: rgba(173,255,47,.8); vertical-align: super; margin-left: 2px; }
+
+/* Status row atas LCD */
+.acf-lcd-status {
+    display: flex; align-items: center; gap: 7px;
+    margin-bottom: 3px; position: relative; z-index: 1;
+}
+.acf-lcd-icon { font-size: 11px; color: #1a3008; line-height: 1; transition: color .3s; }
+.acf-lcd-icon.on { color: #ADFF2F; }
+
+/* Label AUTO di LCD */
+.acf-lcd-auto {
+    font-size: 8px; font-weight: 700; letter-spacing: 1px;
+    color: #1a3008; font-family: 'Rajdhani',sans-serif;
+    transition: color .3s, text-shadow .3s;
+}
+.acf-lcd-auto.on { color: #ADFF2F; text-shadow: 0 0 6px rgba(173,255,47,.6); }
+
+/* Fan bar di LCD (bentuk seperti sinyal HP) */
+.acf-lcd-fanbar { display: flex; gap: 2px; align-items: flex-end; height: 13px; }
+.acf-lcd-fb { width: 4px; border-radius: 1px; background: #162808; transition: background .2s; }
+.acf-lcd-fb.on { background: #ADFF2F; box-shadow: 0 0 3px rgba(173,255,47,.6); }
+
+/* ================================================================
+   TOMBOL OEM STYLE — Hitam matte seperti panel Fortuner
+   ================================================================ */
+
+/* Tombol kecil 38×38 */
+.ac-btn {
+    position: relative;
+    background: linear-gradient(180deg, #1c1c1c 0%, #0e0e0e 100%);
+    border: 1px solid #2e2e2e;
+    border-radius: 5px;
+    box-shadow: 0 3px 5px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.04);
+    color: #484848;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .15s; padding: 4px;
+    touch-action: manipulation; width: 38px; height: 38px;
+    -webkit-tap-highlight-color: transparent;
+}
+.ac-btn:active { box-shadow: 0 1px 2px rgba(0,0,0,.9),inset 0 2px 5px rgba(0,0,0,.9); transform: translateY(2px); background: #080808; }
+
+/* LED dot di tiap tombol */
+.ac-led { width: 4px; height: 4px; border-radius: 50%; background: #1c1c1c; margin-bottom: 3px; box-shadow: inset 0 1px 1px rgba(0,0,0,.9); transition: all .25s; }
+
+/* State ON — hijau LCD */
+.ac-btn.btn-on         { color: #ADFF2F; border-color: rgba(173,255,47,.2); }
+.ac-btn.btn-on .ac-led { background: #ADFF2F; box-shadow: 0 0 6px rgba(173,255,47,.8); }
+
+/* State ACTIVE (mode terpilih) — hijau terang */
+.ac-btn.btn-active         { color: #ADFF2F; border-color: rgba(173,255,47,.2); }
+.ac-btn.btn-active .ac-led { background: #ADFF2F; box-shadow: 0 0 6px rgba(173,255,47,.8); }
+
+/* State OFF button aktif — merah */
+.ac-btn.btn-off-on         { color: #ff5555; border-color: rgba(255,85,85,.25); }
+.ac-btn.btn-off-on .ac-led { background: #ff5555; box-shadow: 0 0 6px rgba(255,85,85,.7); }
+
+/* State AUTO aktif — kuning amber */
+.ac-btn.btn-auto-on         { color: #FFD700; border-color: rgba(255,215,0,.25); }
+.ac-btn.btn-auto-on .ac-led { background: #FFD700; box-shadow: 0 0 6px rgba(255,215,0,.7); }
+
+/* Icon SVG */
+.ac-icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ac-lbl  { font-size: 7px; font-weight: 700; letter-spacing: 1px; line-height: 1; margin-top: 1px; font-family: 'Rajdhani',sans-serif; }
+
+/* Tombol besar A/C POWER 44×44 */
+.ac-btn-main {
+    position: relative;
+    background: linear-gradient(180deg,#1c1c1c 0%,#0e0e0e 100%);
+    border: 2px solid #2e2e2e;
+    border-radius: 6px;
+    box-shadow: 0 3px 5px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.04);
+    color: #484848;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .15s; padding: 5px;
+    touch-action: manipulation; width: 44px; height: 44px;
+}
+.ac-btn-main:active { box-shadow: 0 1px 2px rgba(0,0,0,.9),inset 0 2px 5px rgba(0,0,0,.9); transform: translateY(2px); background: #080808; }
+.ac-btn-main .ac-led { width: 5px; height: 5px; border-radius: 50%; background: #1c1c1c; margin-bottom: 4px; box-shadow: inset 0 1px 1px rgba(0,0,0,.9); transition: all .25s; }
+.ac-btn-main.btn-on { color: #ADFF2F; border-color: rgba(173,255,47,.3); }
+.ac-btn-main.btn-on .ac-led { background: #ADFF2F; box-shadow: 0 0 8px rgba(173,255,47,.9),0 0 16px rgba(173,255,47,.4); }
+.ac-btn-main .ac-lbl { font-size: 11px; font-weight: 800; letter-spacing: 1px; font-family: 'Rajdhani',sans-serif; }
+
+/* Tombol Fan ▲▼ (34×26) */
+.ac-btn-fan {
+    background: linear-gradient(180deg,#1c1c1c 0%,#0e0e0e 100%);
+    border: 1px solid #2e2e2e; border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.03);
+    color: #585858; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .15s;
+    touch-action: manipulation; width: 34px; height: 26px;
+}
+.ac-btn-fan:active { box-shadow: inset 0 2px 4px rgba(0,0,0,.9); transform: translateY(1px); color: #ADFF2F; background: #080808; }
+
+/* Tombol Temp ▲▼ (28×36) */
+.ac-btn-temp {
+    background: linear-gradient(180deg,#1c1c1c 0%,#0e0e0e 100%);
+    border: 1px solid #2e2e2e; border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.03);
+    color: #585858; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .15s;
+    touch-action: manipulation; width: 28px; height: 36px;
+}
+.ac-btn-temp:active { box-shadow: inset 0 2px 4px rgba(0,0,0,.9); transform: translateY(1px); color: #ADFF2F; background: #080808; }
+
+/* Kolom fan & temp */
+.ac-fan-col  { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.ac-temp-col { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+.ac-mode-row { display: flex; gap: 4px; }

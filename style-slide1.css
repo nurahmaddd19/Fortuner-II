@@ -1,0 +1,116 @@
+/* ================================================================
+   STYLE-SLIDE1.CSS
+   Toyota Fortuner — OBD2 Dashboard Slide 1
+   Tema: Toyota Red (#EB0A1E) — TEKS TEBAL, mudah dibaca
+   ================================================================ */
+
+#slide1 {
+    --bg:    #0a0400;  --card: #150800;
+    --border:#2a1208;  --border2:#3a1a0a;
+    --tred:  #EB0A1E;  --tred2:#FF4455;
+    --amber: #FF8C00;  --green:#00e88a;
+    --red:   #e03040;  --orange:#e07820;
+    --dim:   #1a0806;  --text: #e0c090;
+    --text2: #8a5030;
+    --glow-r:0 0 10px rgba(235,10,30,.4);
+    --glow-g:0 0 10px rgba(0,232,138,.3);
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+}
+#slide1::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 9000;
+    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);
+}
+#slide1::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 9001;
+    background: linear-gradient(90deg,transparent 5%,var(--tred) 30%,var(--tred2) 50%,var(--tred) 70%,transparent 95%);
+}
+
+/* ── Start Overlay ── */
+#slide1 #start-overlay {
+    position: absolute; inset: 0; background: rgba(8,2,0,.97); z-index: 9500;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+#slide1 #start-overlay.hidden { display: none; }
+#slide1 .overlay-logo   { font-size: 11px; letter-spacing: 8px; color: var(--text2); text-transform: uppercase; }
+#slide1 .overlay-brand  { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+#slide1 .ty-logo        { font-size: 56px; font-weight: 900; color: var(--tred); text-shadow: 0 0 40px rgba(235,10,30,.7); font-style: italic; letter-spacing: -3px; }
+#slide1 .overlay-title  { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 5px; text-shadow: 0 0 20px rgba(235,10,30,.5); text-align: center; line-height: 1.3; }
+#slide1 .overlay-eng    { font-size: 11px; color: var(--tred); letter-spacing: 3px; }
+#slide1 .overlay-sub    { font-family: 'Share Tech Mono',monospace; font-size: 10px; color: var(--text2); letter-spacing: 1px; margin-bottom: 4px; }
+#slide1 .btn-start      { padding: 12px 44px; border: 2px solid var(--tred); border-radius: 4px; background: rgba(235,10,30,.08); color: var(--tred); font-family: 'Share Tech Mono',monospace; font-size: 14px; font-weight: 700; letter-spacing: 3px; cursor: pointer; transition: .3s; box-shadow: var(--glow-r); text-transform: uppercase; }
+#slide1 .btn-start:hover { background: rgba(235,10,30,.22); box-shadow: 0 0 28px rgba(235,10,30,.7); }
+#slide1 #ble-status     { font-family: 'Share Tech Mono',monospace; font-size: 10px; color: var(--text2); margin-top: 4px; text-align: center; max-width: 360px; line-height: 1.8; }
+
+/* ── App Wrapper ── */
+#slide1 #app-wrapper { width: 100%; max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; position: relative; z-index: 10; }
+#slide1 .top-bar { position: sticky; top: 0; z-index: 500; height: 34px; flex-shrink: 0; background: linear-gradient(90deg,#080200,#100400,#080200); border-bottom: 1px solid var(--border); }
+#slide1 .top-content { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; transition: opacity .8s ease-in-out; }
+#slide1 #header-content { opacity: 1; }
+#slide1 #footer-content { opacity: 0; pointer-events: none; justify-content: space-around; }
+#slide1 .hdr-logo  { font-size: 13px; font-weight: 700; letter-spacing: 5px; color: var(--tred); text-shadow: 0 0 12px rgba(235,10,30,.5); }
+#slide1 .hdr-model { font-size: 9px; color: var(--text2); letter-spacing: 2px; margin-left: 8px; }
+#slide1 .badge     { font-family: 'Share Tech Mono',monospace; font-size: 10px; display: flex; align-items: center; gap: 6px; color: var(--text2); }
+#slide1 .dot       { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); }
+#slide1 .dot.red   { background: var(--tred); box-shadow: 0 0 6px var(--tred); animation: blink 2s infinite; }
+#slide1 .ft-item   { display: flex; align-items: baseline; gap: 5px; }
+#slide1 .ft-lbl    { font-size: 8px; letter-spacing: 1px; color: var(--text2); text-transform: uppercase; }
+#slide1 .ft-val    { font-size: 13px; font-weight: 700; font-family: 'Share Tech Mono',monospace; }
+
+/* ── Main Grid ── */
+#slide1 .main { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; padding: 5px 10px; flex: 1; z-index: 10; align-items: start; }
+#slide1 .col-l, #slide1 .col-c, #slide1 .col-r { display: flex; flex-direction: column; gap: 5px; }
+#slide1 .card { background: var(--card); border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px; position: relative; }
+#slide1 .card::before { content: ''; position: absolute; top: 0; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg,transparent,rgba(235,10,30,.2),transparent); }
+#slide1 .ct  { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: var(--text2); text-transform: uppercase; margin-bottom: 6px; }
+#slide1 .br  { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+#slide1 .bn  { font-size: 8.5px; letter-spacing: 1px; color: var(--text2); width: 60px; flex-shrink: 0; }
+#slide1 .bt  { flex: 1; height: 5px; background: var(--dim); border-radius: 2px; overflow: hidden; }
+#slide1 .bf  { height: 100%; border-radius: 2px; transition: width .3s ease-out; }
+#slide1 .bv  { font-size: 12px; font-weight: 700; width: 44px; text-align: right; flex-shrink: 0; font-family: 'Share Tech Mono',monospace; }
+#slide1 .mg  { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#slide1 .mi  { background: rgba(0,0,0,.3); border: 1px solid var(--border2); border-radius: 4px; padding: 5px; text-align: center; }
+#slide1 .ml  { font-size: 8px; letter-spacing: 1px; color: var(--text2); margin-bottom: 2px; }
+#slide1 .mv  { font-size: 16px; font-weight: 700; line-height: 1; }
+#slide1 .mu  { font-size: 9px; color: var(--text2); margin-left: 2px; }
+#slide1 .ti  { flex: 1; text-align: center; background: rgba(0,0,0,.2); padding: 4px; border-radius: 4px; border: 1px solid var(--border2); display: flex; flex-direction: column; justify-content: space-between; }
+#slide1 .tl  { font-size: 8px; letter-spacing: 1px; color: var(--text2); margin-bottom: 2px; }
+#slide1 .tv  { font-size: 14px; font-weight: 700; font-family: 'Share Tech Mono',monospace; }
+
+/* ── Warning Lights ── */
+#slide1 .wg { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; }
+#slide1 .wl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 0; border-radius: 3px; background: var(--dim); opacity: .2; font-size: 8px; font-weight: 700; letter-spacing: 1px; transition: .4s; }
+#slide1 .wl.on { opacity: 1; }
+#slide1 .wl.on.r { background: rgba(224,48,64,.15); color: var(--red); box-shadow: inset 0 0 5px rgba(224,48,64,.3); }
+#slide1 .wl.on.o { background: rgba(224,120,32,.15); color: var(--orange); box-shadow: inset 0 0 5px rgba(224,120,32,.3); }
+#slide1 .wl.on.b { background: rgba(235,10,30,.12); color: var(--tred); box-shadow: inset 0 0 5px rgba(235,10,30,.3); }
+#slide1 .wi { font-size: 12px; }
+
+/* ── Speedometer ── */
+#slide1 .sw-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 10px; margin-bottom: -30px; }
+#slide1 .sw { position: relative; width: 100%; max-width: 250px; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+#slide1 .sw svg { width: 100%; height: auto; }
+#slide1 .st { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 5px; }
+#slide1 .sn { font-size: 52px; font-weight: 700; color: #fff; line-height: .9; text-shadow: 0 0 18px rgba(235,10,30,.6); }
+#slide1 .su { font-size: 10px; letter-spacing: 3px; color: var(--text2); margin-top: 1px; }
+#slide1 .rn { font-size: 24px; font-weight: 700; color: var(--tred); line-height: 1; margin-top: 8px; font-family: 'Share Tech Mono',monospace; }
+#slide1 .ru { font-size: 9px; letter-spacing: 2px; color: var(--amber); margin-top: 2px; }
+
+/* ── Bottom Bar ── */
+#slide1 .cb3 { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 5px; gap: 10px; }
+#slide1 .gb  { display: flex; flex-direction: column; align-items: center; width: 40px; }
+#slide1 .gl  { font-size: 8px; letter-spacing: 1px; color: var(--text2); margin-bottom: 2px; }
+#slide1 .gv  { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--tred); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--tred); box-shadow: 0 0 10px rgba(235,10,30,.3); background: rgba(0,0,0,.4); }
+#slide1 .divider { width: 1px; height: 35px; background: var(--border); }
+#slide1 .bb2    { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+#slide1 .bttl   { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2px; }
+#slide1 .blbl   { font-size: 8px; letter-spacing: 1px; color: var(--text2); }
+#slide1 .bval   { font-size: 17px; font-weight: 700; line-height: 1; font-family: 'Share Tech Mono',monospace; }
+#slide1 .bval.g { color: var(--green); text-shadow: var(--glow-g); }
+#slide1 .bval.r { color: var(--tred);  text-shadow: var(--glow-r); }
+#slide1 .bbar   { height: 5px; background: var(--dim); border-radius: 2px; overflow: hidden; }
+#slide1 .bfill  { height: 100%; border-radius: 2px; transition: width .3s ease-out; }
+#slide1 .bfill.g { background: linear-gradient(90deg,var(--green),#80ffb0); }
+#slide1 .bfill.r { background: linear-gradient(90deg,var(--tred),#ff8080); }
+#slide1 .fseg   { flex: 1; border-radius: 1.5px; background: var(--dim); height: 6px; transition: background .3s; }
